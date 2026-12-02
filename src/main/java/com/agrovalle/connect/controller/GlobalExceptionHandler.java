@@ -3,7 +3,9 @@ package com.agrovalle.connect.controller;
 import com.agrovalle.connect.dto.ErrorResponse;
 import com.agrovalle.connect.exception.AccesoDenegadoException;
 import com.agrovalle.connect.exception.CredencialesInvalidasException;
+import com.agrovalle.connect.exception.DatosInvalidosException;
 import com.agrovalle.connect.exception.FechaCosechaInvalidaException;
+import com.agrovalle.connect.exception.InventarioInsuficienteException;
 import com.agrovalle.connect.exception.MunicipioNoEncontradoException;
 import com.agrovalle.connect.exception.ProductoNoEncontradoException;
 import com.agrovalle.connect.exception.RecursoDuplicadoException;
@@ -119,7 +121,8 @@ public class GlobalExceptionHandler {
      * @param ex error de dominio
      * @return respuesta 400
      */
-    @ExceptionHandler({FechaCosechaInvalidaException.class, TipoProductoNoEncontradoException.class})
+    @ExceptionHandler({FechaCosechaInvalidaException.class, TipoProductoNoEncontradoException.class,
+        DatosInvalidosException.class, InventarioInsuficienteException.class})
     @ResponseStatus(HttpStatus.BAD_REQUEST)
     public ErrorResponse manejarReglaDeProducto(RuntimeException ex) {
         return ErrorResponse.of(HttpStatus.BAD_REQUEST.value(), ERROR_VALIDACION,

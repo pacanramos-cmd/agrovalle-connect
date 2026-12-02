@@ -62,19 +62,41 @@ Ejemplo: `feat(api): implementar endpoint de autenticación con JWT`
 
 ## 📂 Estructura del repositorio
 ```
-/src/main/java     → código fuente (MVC)
-/src/test/java     → pruebas unitarias
-/docs/dod.md       → Definition of Done
-BACKLOG.md         → Product Backlog (15 HUs, MoSCoW, BDD, Story Points)
-checkstyle.xml     → reglas de estilo
-.gitignore
+/src/main/java                      → código fuente (MVC en 4 capas)
+/src/main/resources/db/migration    → migraciones Flyway (V1__schema_inicial.sql)
+/src/test/java                      → pruebas unitarias y de integración
+/docs/requirements                  → Product Backlog (BACKLOG.md) y especificación IEEE 29148
+/docs/sprints                       → planning, review y retrospectiva de cada sprint, DoD y bitácora
+/docs/diseno                        → arquitectura, modelo de datos, diagramas UML (Mermaid y PNG)
+/docs/architecture-decisions        → ADR (decisiones de arquitectura)
+/docs/metrics                       → métricas ágiles del tercer corte
+/docs/despliegue.md                 → guía de despliegue en producción
+/docs/checklist-entrega-y-sustentacion.md → checklist de la entrega, guion y preguntas de la sustentación
+/scripts/metricas_github.py         → genera Velocity, CFD y Lead/Cycle Time desde GitHub
+Dockerfile, .github/workflows       → contenedor, CI (ci.yml) y despliegue continuo (cd.yml)
+checkstyle.xml                      → reglas de estilo
 ```
 
 ## ✅ Definition of Done
-Ver [docs/dod.md](docs/dod.md)
+Ver [docs/sprints/dod.md](docs/sprints/dod.md)
 
 ## 📋 Product Backlog
-Ver [BACKLOG.md](BACKLOG.md)
+Ver [docs/requirements/BACKLOG.md](docs/requirements/BACKLOG.md)
+
+## 🚀 API en producción
+
+Chequeo de salud público: `GET /api/v1/estado`. Guía de despliegue: [docs/despliegue.md](docs/despliegue.md).
+
+| Método y ruta | Acceso | Historia |
+|---|---|---|
+| `POST /api/v1/auth/register` | Público | HU-01 |
+| `POST /api/v1/auth/register-comprador` | Público | HU-08 (cuenta del comprador) |
+| `POST /api/v1/auth/login` | Público | HU-13 |
+| `POST /api/v1/productos` | AGRICULTOR | HU-02 |
+| `GET /api/v1/productos?municipio&categoria` | Público | HU-04 |
+| `GET /api/v1/precios/promedio?producto=` | Público | HU-03 |
+| `POST /api/v1/pedidos` | COMPRADOR | HU-08 |
+| `GET /api/v1/notificaciones` | AGRICULTOR | HU-12 |
 
 ## 🔐 Variables de entorno
 
@@ -85,6 +107,9 @@ Copiar `.env.example` y completar los valores. Nunca se suben credenciales al re
 | `DB_HOST`, `DB_PORT`, `DB_NAME`, `DB_USER`, `DB_PASSWORD` | Conexión a PostgreSQL |
 | `JWT_SECRET` | Clave para firmar los tokens JWT (mínimo 32 caracteres) |
 | `JWT_EXPIRATION_MS` | Vigencia del token en milisegundos (por defecto 3600000) |
+| `DB_SSLMODE` | Solo producción: `require` para bases externas (por defecto `prefer`) |
+| `SPRING_PROFILES_ACTIVE` | `prod` en producción (activa `application-prod.yml`) |
+| `APP_VERSION` | Versión que publica `/api/v1/estado` |
 
 ## ✅ Integración Continua
 

@@ -106,5 +106,5 @@ vez**, por eso primero se abre el Pull Request de la Parte A y se espera a que e
 ## Nota sobre el tablero Kanban
 
 La protección de ramas y el pipeline se configuran en GitHub, no en el tablero. El tablero (criterio Scrumban) solo
-registra el trabajo: cada tarea `T-CI.x` de `docs/sprint-2-planning.md` es una tarjeta que se mueve por Backlog → Ready →
+registra el trabajo: cada tarea `T-CI.x` de `docs/sprints/sprint-2-planning.md` es una tarjeta que se mueve por Backlog → Ready →
 In progress → In review → Done con los límites WIP del equipo (In progress ≤ 3, In review ≤ 2).

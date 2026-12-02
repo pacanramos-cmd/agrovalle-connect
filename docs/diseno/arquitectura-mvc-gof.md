@@ -2,7 +2,7 @@
 
 **AgroValle Connect · diseño para las 15 historias de usuario (HU-01 a HU-15)**
 
-Stack: Java 17 · Spring Boot 4.1.1 (Tomcat embebido) · Spring Data JPA / Hibernate · Spring Security · PostgreSQL 15/16 o
+Stack: Java 17 · Spring Boot 3.5.16 (Tomcat embebido) · Spring Data JPA / Hibernate · Spring Security · PostgreSQL 15/16 o
 superior. Paquete base: `com.agrovalle.connect`.
 
 Documentos relacionados: `modelo-datos.md`, `schema.sql`, `diagrama-componentes.png`, `diagrama-despliegue.png` y los
@@ -13,7 +13,7 @@ cinco diagramas de secuencia (`diagrama-secuencia*.png`).
 ```mermaid
 flowchart TB
     CLI["Cliente web / app<br/>HTTPS · JSON"]
-    subgraph APP["Spring Boot 4.1.1 · Java 17 · Tomcat embebido (puerto 8080 / 443)"]
+    subgraph APP["Spring Boot 3.5.16 · Java 17 · Tomcat embebido (puerto 8080 / 443)"]
         direction TB
         P["Capa 1 · Presentación (API REST)<br/>controller · dto · GlobalExceptionHandler"]
         S["Capa 2 · Servicio / Dominio<br/>service · security · exception · mapper"]
