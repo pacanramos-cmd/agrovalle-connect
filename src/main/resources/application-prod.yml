@@ -1,0 +1,29 @@
+# Perfil de producción (SPRING_PROFILES_ACTIVE=prod). Los secretos NUNCA van aquí: llegan por variables de entorno
+# (DB_HOST, DB_PORT, DB_NAME, DB_USER, DB_PASSWORD, JWT_SECRET) configuradas en la plataforma de hosting.
+server:
+  port: ${PORT:8080}
+  shutdown: graceful
+  forward-headers-strategy: framework   # el servicio vive detrás del proxy HTTPS de la plataforma
+  error:
+    include-stacktrace: never
+    include-message: never
+
+spring:
+  datasource:
+    # DB_SSLMODE: "require" para bases externas; "prefer" (por defecto) sirve para la red interna del hosting.
+    url: jdbc:postgresql://${DB_HOST}:${DB_PORT:5432}/${DB_NAME}?sslmode=${DB_SSLMODE:prefer}
+    hikari:
+      maximum-pool-size: 5
+      connection-timeout: 20000
+  jpa:
+    hibernate:
+      ddl-auto: validate   # el esquema lo crea Flyway; Hibernate solo comprueba que coincida
+    show-sql: false
+    open-in-view: false
+  flyway:
+    enabled: true
+
+logging:
+  level:
+    root: INFO
+    com.agrovalle: INFO

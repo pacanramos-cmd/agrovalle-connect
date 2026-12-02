@@ -34,7 +34,7 @@ Además, el tablero muestra:
 | T-01.1 (#24) | Conexión a PostgreSQL con variables de entorno, sin credenciales en el repositorio. Atributo ISO 25010: Seguridad. | PR #42 fusionado en `main` |
 
 Otros entregables documentales fusionados en `main`:
-- `docs/bitacora-daily-scrum.md` (registro de los Daily Scrums).
+- `docs/sprints/bitacora-daily-scrum.md` (registro de los Daily Scrums).
 
 ---
 
@@ -59,7 +59,7 @@ Otros entregables documentales fusionados en `main`:
 | Historias completadas a la fecha | 0 |
 | Historias pendientes | HU-01 (5), HU-13 (5) |
 
-Una historia se cuenta como terminada solo cuando cumple la Definition of Done (`docs/dod.md`), por lo que los puntos se acreditan al cerrar cada historia completa.
+Una historia se cuenta como terminada solo cuando cumple la Definition of Done (`docs/sprints/dod.md`), por lo que los puntos se acreditan al cerrar cada historia completa.
 
 ---
 

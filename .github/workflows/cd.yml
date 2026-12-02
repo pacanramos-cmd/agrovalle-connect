@@ -1,0 +1,54 @@
+name: Despliegue Continuo AgroValle Connect
+
+# Se ejecuta SOLO cuando el pipeline de Integración Continua termina en verde sobre main
+# (o manualmente desde la pestaña Actions). Si CI falla, no se despliega.
+on:
+  workflow_run:
+    workflows: ["Integración Continua AgroValle Connect"]
+    types: [completed]
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: despliegue-produccion
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    name: deploy-produccion
+    runs-on: ubuntu-latest
+    if: ${{ github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success' }}
+    env:
+      # Secrets definidos en Settings > Secrets and variables > Actions
+      DEPLOY_HOOK_URL: ${{ secrets.RENDER_DEPLOY_HOOK_URL }}
+      PROD_URL: ${{ secrets.PROD_URL }}
+    steps:
+      - name: Verificar que los secrets existen
+        run: |
+          if [ -z "$DEPLOY_HOOK_URL" ] || [ -z "$PROD_URL" ]; then
+            echo "Faltan los secrets RENDER_DEPLOY_HOOK_URL y/o PROD_URL" >&2
+            exit 1
+          fi
+
+      - name: Disparar el despliegue en producción
+        run: |
+          curl --fail --silent --show-error --max-time 30 -X POST "$DEPLOY_HOOK_URL" > /dev/null
+          echo "Despliegue solicitado."
+
+      - name: Esperar a que /api/v1/estado responda 200 OK
+        run: |
+          URL="${PROD_URL%/}/api/v1/estado"
+          echo "Comprobando $URL"
+          for intento in $(seq 1 40); do
+            codigo=$(curl --silent --output /tmp/estado.json --write-out '%{http_code}' --max-time 15 "$URL" || true)
+            echo "Intento $intento: HTTP $codigo"
+            if [ "$codigo" = "200" ]; then
+              cat /tmp/estado.json
+              echo
+              echo "Servicio en producción operativo."
+              exit 0
+            fi
+            sleep 15
+          done
+          echo "El servicio no respondió 200 OK a tiempo." >&2
+          exit 1

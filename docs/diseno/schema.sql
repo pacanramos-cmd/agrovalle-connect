@@ -1,3 +1,5 @@
+-- NOTA (Sprint 3): la fuente de verdad del esquema es ahora la migracion Flyway
+-- src/main/resources/db/migration/V1__schema_inicial.sql. Este archivo queda como referencia de diseno.
 -- =============================================================================
 -- AgroValle Connect - Esquema relacional completo (3FN) para PostgreSQL 15/16+
 -- Cobertura: HU-01 a HU-15 del Product Backlog (Sprint 0).

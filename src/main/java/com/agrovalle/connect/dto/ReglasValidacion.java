@@ -13,6 +13,8 @@ public final class ReglasValidacion {
     /** BCrypt solo usa los primeros 72 bytes de la contraseña. */
     public static final int CONTRASENA_MAXIMA = 72;
     public static final String CEDULA_REGEX = "^[0-9]{6,10}$";
+    public static final int LONGITUD_DIRECCION = 200;
+    public static final int MAXIMO_ITEMS_ORDEN = 50;
 
     private ReglasValidacion() {
     }

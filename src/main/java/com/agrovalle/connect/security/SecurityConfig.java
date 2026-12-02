@@ -24,8 +24,9 @@ import org.springframework.security.web.authentication.UsernamePasswordAuthentic
  * <p>Política stateless con JWT: no se crean sesiones HTTP. Los endpoints
  * de autenticación ({@code /api/v1/auth/**}) y la consulta pública de productos
  * ({@code GET /api/v1/productos}) son accesibles sin token. Publicar un producto
- * ({@code POST /api/v1/productos}) exige el rol AGRICULTOR (403 si es otro rol); el resto requiere un
- * JWT válido. Una solicitud sin token válido recibe 401.
+ * ({@code POST /api/v1/productos}) exige el rol AGRICULTOR (403 si es otro rol). Crear órdenes
+ * ({@code POST /api/v1/pedidos}) exige COMPRADOR y consultar notificaciones exige AGRICULTOR. El chequeo de
+ * estado y el precio promedio son públicos; el resto requiere un JWT válido. Una solicitud sin token válido recibe 401.
  *
  * <p>Principio SOLID aplicado:
  * <ul>
@@ -38,6 +39,7 @@ import org.springframework.security.web.authentication.UsernamePasswordAuthentic
 public class SecurityConfig {
 
     private static final String ROL_AGRICULTOR = "AGRICULTOR";
+    private static final String ROL_COMPRADOR = "COMPRADOR";
 
     private final JwtAuthenticationFilter jwtAuthenticationFilter;
     private final UserDetailsService userDetailsService;
@@ -69,8 +71,12 @@ public class SecurityConfig {
                 .sessionManagement(sm -> sm.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
                 .authorizeHttpRequests(auth -> auth
                         .requestMatchers("/api/v1/auth/**").permitAll()
+                        .requestMatchers(HttpMethod.GET, "/api/v1/estado").permitAll()
+                        .requestMatchers(HttpMethod.GET, "/api/v1/precios/promedio").permitAll()
                         .requestMatchers(HttpMethod.GET, "/api/v1/productos").permitAll()
                         .requestMatchers(HttpMethod.POST, "/api/v1/productos").hasRole(ROL_AGRICULTOR)
+                        .requestMatchers(HttpMethod.POST, "/api/v1/pedidos").hasRole(ROL_COMPRADOR)
+                        .requestMatchers(HttpMethod.GET, "/api/v1/notificaciones").hasRole(ROL_AGRICULTOR)
                         .anyRequest().authenticated())
                 .exceptionHandling(eh -> eh
                         .authenticationEntryPoint(new HttpStatusEntryPoint(HttpStatus.UNAUTHORIZED)))
@@ -95,7 +101,7 @@ public class SecurityConfig {
      *
      * @return {@link AuthenticationManager} listo para autenticar por correo y contraseña
      */
-        @Bean
+    @Bean
     public AuthenticationManager authenticationManager() {
         DaoAuthenticationProvider provider = new DaoAuthenticationProvider(userDetailsService);
         provider.setPasswordEncoder(passwordEncoder());

@@ -54,7 +54,7 @@ Formato: qué se hizo desde la reunión anterior, qué se hará hasta la siguien
 | Integrante | Qué hice | Qué haré | Impedimentos |
 |---|---|---|---|
 | Luis Felipe Porras | Configuré la conexión a PostgreSQL con variables de entorno (T-01.1, #24) y fusioné el PR #42 | Continuar con las tareas de HU-01 | Ninguno |
-| Santiago Narvaez Rivera | Agregué la planificación técnica del Sprint 1 (`docs/sprint-1-planning.md`) | Crear la tarea de traducción BDD a JUnit 5 | Ninguno |
+| Santiago Narvaez Rivera | Agregué la planificación técnica del Sprint 1 (`docs/sprints/sprint-1-planning.md`) | Crear la tarea de traducción BDD a JUnit 5 | Ninguno |
 | Andres Felipe Ramos | Ajusté los límites WIP del tablero (In progress ≤ 3, Code Review ≤ 2) y asigné las tareas | Tomar tareas de HU-13 | Ninguno |
 | Milton Adolfo Cortes | Revisé el estado del tablero y las tareas de HU-13 | Trabajar en T-13.1 | Ninguno |
 
