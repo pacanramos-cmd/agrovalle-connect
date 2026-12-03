@@ -54,8 +54,10 @@ tablero y no el tiempo real de desarrollo; el indicador del desarrollo es el cyc
 
 ![Lead y Cycle time](img/lead_cycle.png)
 
-## 4. Burndown del Sprint 3
+## 4. Avance del Sprint 3 (Burn up de GitHub Insights)
 ![Burndown de Insights](img/burndown-insights.png)
+
+GitHub Projects ofrece el gráfico Burn up, equivalente al Burndown (trabajo restante = total − completado).
 
 ## 5. Análisis
 **[REVISAR EQUIPO: borrador a validar y ajustar con sus palabras]**
