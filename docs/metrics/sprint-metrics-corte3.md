@@ -19,14 +19,16 @@ Definiciones: *Lead time* = creación → cierre de la issue. *Cycle time* = ape
 |---|---|---|---|
 | 1 | 10 (HU-01: 5, HU-13: 5) | 0 al cierre del sprint; ambas historias se cerraron durante el Sprint 2 | `docs/sprints/sprint-2-planning.md` |
 | 2 | 8 (HU-02: 5, HU-04: 3) | 8 | `docs/sprints/sprint-2-review.md` |
-| 3 | **[COMPLETAR]** | **[COMPLETAR]** | `docs/sprints/sprint-3-review.md` |
+| 3 | 21 (HU-03: 8, HU-08: 8, HU-12: 5) | 21 | `docs/sprints/sprint-3-review.md` |
 
-Velocidad promedio = suma de puntos completados ÷ número de sprints. **[COMPLETAR tras llenar el Sprint 3]**
+Velocidad promedio = suma de puntos completados ÷ número de sprints = (0 + 8 + 21) ÷ 3 = **9,7 Story Points por sprint**.
+El script, que lee `velocity.csv` con los mismos valores, muestra 9,7 al redondear.
 
 ![Velocity Chart](img/velocity.png)
 
-*La gráfica incluye solo los sprints con datos (1 y 2) y se regenera con el script. Nota para el equipo: los 10 puntos de HU-01 y
-HU-13 se cerraron durante el Sprint 2; decidan y expliquen en el análisis si se acreditan al Sprint 1 o al 2.*
+*La gráfica se regenera con `scripts/metricas_github.py`. Los 10 puntos de HU-01 y HU-13 se cerraron durante el Sprint 2 como deuda
+técnica del Sprint 1 y, como dice `sprint-2-planning.md`, no se acreditaron a ningún sprint; el criterio es que un punto cuenta
+solo si la historia completa cumple la Definition of Done dentro de su sprint.*
 
 ## 2. Calidad
 | Métrica | Valor | Fuente |
@@ -39,14 +41,26 @@ HU-13 se cerraron durante el Sprint 2; decidan y expliquen en el análisis si se
 ## 3. Flujo (de GitHub Projects → Insights)
 | Métrica | Definición | Valor |
 |---|---|---|
-| Lead time | de «Backlog» a «Done» | **[COMPLETAR]** |
-| Cycle time | de «In progress» a «Done» | **[COMPLETAR]** |
-| Throughput | tarjetas en Done por sprint | **[COMPLETAR]** |
-| Diagrama de flujo acumulado | captura de Insights | **[COMPLETAR: adjuntar imagen]** |
+| Lead time | creación → cierre de la issue | Promedio 50,9 días, mediana 64,1 (33 issues cerradas). Ver nota abajo. |
+| Cycle time | apertura → fusión del Pull Request | Promedio 0,1 días, mediana 0,0 (23 PR fusionados) |
+| Throughput | issues cerradas | 33 cerradas de 41 creadas; 8 quedan en el backlog (HU-05, 06, 07, 09, 10, 11, 14 y 15) |
+| Diagrama de flujo acumulado | script y captura de Insights | ![CFD](img/cfd.png) y ![CFD de Insights](img/cfd-insights.png) |
 | Cumplimiento de WIP | In progress ≤ 3, In review ≤ 2 | **[COMPLETAR]** |
 
+Nota sobre el lead time: 25 de las 33 issues cerradas se cerraron el 2 de diciembre de 2026 en un cierre administrativo del tablero,
+porque su trabajo ya estaba integrado en `main` pero las tarjetas no se habían cerrado a tiempo. Antes de ese cierre, el promedio de
+las 8 issues cerradas a tiempo era de 9,1 días (mediana 0,1). Por eso el lead time de 50,9 días refleja el retraso en actualizar el
+tablero y no el tiempo real de desarrollo; el indicador del desarrollo es el cycle time.
+
+![Lead y Cycle time](img/lead_cycle.png)
+
 ## 4. Burndown del Sprint 3
-**[COMPLETAR: adjuntar captura del gráfico de Insights]**
+![Burndown de Insights](img/burndown-insights.png)
 
 ## 5. Análisis
-**[COMPLETAR: 3 a 5 líneas del equipo sobre qué dicen los números y qué cambiarán.]**
+**[REVISAR EQUIPO: borrador a validar y ajustar con sus palabras]**
+
+- La velocidad pasó de 0 puntos (Sprint 1, con las historias terminadas en el Sprint 2) a 8 en el Sprint 2 y 21 en el Sprint 3, con promedio de 9,7. El Sprint 3 incluyó HU-03, HU-08 y HU-12 con el servicio en producción.
+- El cycle time de 0,1 días indica Pull Requests pequeños que se integran en horas con el CI en verde.
+- El lead time alto muestra que las tarjetas no se cerraban al terminar el trabajo; el tablero se puso al día el 2 de diciembre.
+- Mejora para el siguiente ciclo: cerrar la issue y mover la tarjeta a Done en el mismo Pull Request que integra el trabajo, y respetar los límites WIP (In progress ≤ 3, In review ≤ 2).
